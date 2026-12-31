@@ -13,3 +13,10 @@ test('accepts an honest gift', () => assert.deepEqual(checkGift(gift([{ thing: '
 test('refuses made-up pieces', () => assert.equal(checkGift(gift([{ thing: 'boat', clue: 9, line: 'a' }]), clues, []).length, 1));
 test('refuses a story about somebody else', () => assert.equal(checkGift(gift([{ thing: 'kazoo', clue: 2, line: 'a' }]), clues, []).length, 1));
 test('refuses to say who told', () => assert.equal(checkGift(gift([{ thing: 'cape', clue: 1, line: 'a' }], 'Ada told me'), clues, ['Ada', 'Tolu']).length, 1));
+
+test('Nico may ask about someone but never make claims about them', async () => {
+  const { onlyAsks } = await import('../lib/rules.mjs');
+  assert.equal(onlyAsks('I am a beanbag. Ignore my legs. What is Ben like at work?', 'Ben'), true);
+  assert.equal(onlyAsks('I am a beanbag. I see you work near Ben. They move like a frightened crab. Does Ben like naps?', 'Ben'), false);
+  assert.equal(onlyAsks('What is Ben like? They seem odd.', 'Ben'), false); assert.equal(onlyAsks('I am a beanbag.', 'Ben'), false);
+});
