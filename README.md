@@ -28,7 +28,7 @@ If somebody tries to bribe him, he says no and tells the boss. Not who. Just tha
 | Groq | Checks the facts on every gift, and takes over if the first brain is down |
 | Deepgram | His voice |
 | Pinecone | Notices when two people said the same thing in different words |
-| Box | Files a copy of every approved gift on "Nico's gift shelf" |
+| Box | Files a copy of every gift he makes on "Nico's gift shelf" |
 
 The Sprite is on the first version of Sprites, which has no built-in schedule, so a small GitHub Action rings his morning bell (`.github/workflows/morning.yml`).
 
