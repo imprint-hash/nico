@@ -2,9 +2,13 @@ import http from 'node:http'; import { readFileSync, writeFileSync } from 'node:
 import { sculpt } from './lib/workshop.mjs'; import { alike, remember, clueId, SAME } from './lib/memory.mjs'; import { pretendOffice } from './lib/pretend.mjs';
 import { speak } from './lib/voice.mjs';
 import * as nico from './lib/nico.mjs'; import * as store from './lib/store.mjs'; import * as box from './lib/box.mjs';
-import { openOffice, knock, tell, deliver, report, approve, again, morning } from './lib/office.mjs'; import { connectors } from './lib/gateway.mjs';
+import { openOffice, knock, tell, deliver, report, approve, again, morning, fresh } from './lib/office.mjs'; import { connectors } from './lib/gateway.mjs';
 const DAILY = Number(process.env.NICO_DAILY ?? 60), hits = new Map(), locks = new Map();
 const slow = (ip, n) => { const now = Date.now(), h = (hits.get(ip) ?? []).filter(t => now - t < 60_000); h.push(now); hits.set(ip, h); if (hits.size > 5000) hits.clear(); return h.length > n; };
+// One visitor cannot book out Nico's whole day.
+const booked = new Map(), PRETEND = Number(process.env.NICO_PRETEND ?? 400), EACH = Number(process.env.NICO_EACH ?? 15);
+function book(req, pretend) { const now = Date.now(), ip = from(req), mine = (booked.get(ip) ?? []).filter(t => now - t < 86_400_000); if (mine.length >= EACH) throw no(429, 'You have sent Nico to enough offices for one day'); if (store.today(pretend) >= (pretend ? PRETEND : DAILY)) throw no(429, 'Nico is fully booked today'); booked.set(ip, [...mine, now]); }
+const from = req => req.headers['sprite-client-ip'] ?? req.socket.remoteAddress;
 const no = (code, why) => Object.assign(new Error(why), { code });
 // One thing at a time per office, so two people talking at once cannot overwrite each other.
 const alone = (o, fn) => { const p = (locks.get(o.id) ?? Promise.resolve()).then(fn, fn); locks.set(o.id, p.catch(() => {})); return p; };
@@ -37,9 +41,9 @@ function page(req, res, path) {
   res.writeHead(m ? 206 : 200, { ...h, 'content-length': b.length }); res.end(req.method === 'HEAD' ? undefined : b); return true;
 }
 const routes = [
-  ['GET', /^\/api\/health$/, async (_, __, req) => ({ ok: true, from: Object.keys(req.headers).filter(h => /ip|forward|client/i.test(h)), connectors: (await connectors()).map(c => c.provider === 'custom_api' ? c.display_name : c.provider) })],
-  ['POST', /^\/api\/offices$/, async (_, b) => { if (store.today() >= DAILY) throw no(429, 'Nico is fully booked today'); let o; try { o = openOffice(b); } catch (e) { throw no(400, e.message); } store.save(o); return { key: o.key, ...report(o) }; }],
-  ['POST', /^\/api\/try$/, async () => { if (store.today() >= DAILY) throw no(429, 'Nico is fully booked today'); const o = pretendOffice(); store.save(o); behind(remember(o.id, o.clues)); return { key: o.key }; }],
+  ['GET', /^\/api\/health$/, async () => ({ ok: true, connectors: (await connectors()).map(c => c.provider === 'custom_api' ? c.display_name : c.provider) })],
+  ['POST', /^\/api\/offices$/, async (_, b, req) => { let o; try { o = openOffice(b); } catch (e) { throw no(400, e.message); } book(req, false); store.save(o); return { key: o.key, ...report(o) }; }],
+  ['POST', /^\/api\/try$/, async (_, __, req) => { book(req, true); const o = pretendOffice(); store.save(o); behind(remember(o.id, o.clues)); return { key: o.key }; }],
   ['GET', /^\/api\/offices\/(\w{32})$/, async ([k]) => report(boss(k))],
   ['POST', /^\/api\/offices\/(\w{32})\/last-call$/, async ([k]) => { const o = boss(k); behind(wrap(o, true)); return report(o); }],
   ['POST', /^\/api\/offices\/(\w{32})\/approve$/, async ([k], b) => { const o = boss(k); gently(() => approve(o, b.name)); store.save(o); return report(o); }],
@@ -47,7 +51,7 @@ const routes = [
   ['POST', /^\/api\/morning$/, async (_, b) => { if (b.key !== MORNING) throw no(404, 'Nothing here'); const week = store.everyone().filter(o => !o.pretend && Date.now() - o.made < 7 * 86_400_000 && o.people.some(p => !p.opened)); for (const o of week) { const l = await morning(o, brain); shelve(o, o.people.filter(p => l.made.includes(p.name))); } return { offices: week.length }; }],
   ['POST', /^\/api\/door\/(\w{32})$/, async ([k]) => { const f = store.byDoor(k); if (!f) throw no(404, 'No such door'); return alone(f.o, async () => { const a = await knock(f.o, f.p, nico); store.save(f.o); if (a) speak(a.message).catch(e => console.error('voice:', e.message)); return { name: f.p.name, company: f.o.company, turn: a ? f.p.asks.indexOf(a) : null, ask: shown(a), done: !a }; }); }],
   ['POST', /^\/api\/door\/(\w{32})\/tell$/, async ([k], b) => { const f = store.byDoor(k); if (!f) throw no(404, 'No such door'); const a = await alone(f.o, async () => { const a = await tell(f.o, f.p, b.words, nico); store.save(f.o); return a; }); speak(a.answer).catch(e => console.error('voice:', e.message)); behind(compare(f.o, a).catch(e => console.error('memory:', e.message)).then(() => wrap(f.o, false))); return { answer: a.answer, kept: a.kept, turn: f.p.asks.indexOf(a) }; }],
-  ['GET', /^\/api\/door\/(\w{32})\/voice\/([0-2])\/(ask|answer)$/, async ([k, n, which]) => { const a = store.byDoor(k)?.p.asks[n], text = which === 'ask' ? a?.message : a?.answer; if (!text) throw no(404, 'Nico has not said that'); return speak(text); }],
+  ['GET', /^\/api\/door\/(\w{32})\/voice\/([0-2])\/(ask|answer)$/, async ([k, n, which]) => { const a = store.byDoor(k)?.p.asks[n], text = which === 'ask' ? (a?.reply == null || fresh(a)) && a?.message : fresh(a) && a?.answer; if (!text) throw no(404, 'Nico has not said that'); return speak(text); }],
   ['GET', /^\/api\/gift\/(\w{32})$/, async ([k]) => { const f = store.byGift(k); if (!f) throw no(404, 'Nothing here yet'); const g = f.p.present; return { to: f.p.name, kind: f.p.kind, company: f.o.company, title: g.title, note: g.note, pieces: g.pieces.map(({ thing, line, parts }) => ({ thing, line, parts })) }; }],
   ['GET', /^\/api\/gift\/(\w{32})\/voice\/([0-3]|note)$/, async ([k, n]) => { const g = store.byGift(k)?.p.present, text = n === 'note' ? g?.note : g?.pieces[n]?.line; if (!text) throw no(404, 'Nico has not said that'); return speak(text); }],
   ['POST', /^\/api\/gift\/(\w{32})\/opened$/, async ([k]) => { const f = store.byGift(k); if (!f) throw no(404, 'Nothing here yet'); if (!f.p.opened) f.o.log.push({ at: Date.now(), what: 'opened', about: f.p.name }); f.p.opened = true; store.save(f.o); return { ok: true }; }]
@@ -56,7 +60,7 @@ http.createServer(async (req, res) => {
   const out = (code, d) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' }); res.end(JSON.stringify(d)); };
   try {
     const path = new URL(req.url, 'http://x').pathname; if (page(req, res, path)) return;
-    const ip = req.headers['sprite-client-ip'] ?? req.socket.remoteAddress;
+    const ip = from(req);
     if (slow(ip, 40)) throw no(429, 'Slow down, Nico is running out of moustaches');
     for (const [m, re, fn] of routes) { const x = path.match(re); if (x && m === req.method) { const d = await fn(x.slice(1), m === 'POST' ? await body(req) : null, req); if (Buffer.isBuffer(d)) { res.writeHead(200, { ...SAFE, 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=3600' }); return res.end(d); } return out(200, d); } }
     throw no(404, 'Nothing here');

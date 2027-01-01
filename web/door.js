@@ -12,6 +12,8 @@ async function knock() {
     turn = d.turn; $('who').textContent = `Someone who says they are ${d.ask.costume}`; $('words').textContent = d.ask.message; $('ask').textContent = `Tell him about ${d.ask.about}`; $('tell').hidden = false; $('gossip').value = ''; speak('ask');
   } catch (e) { oops(e.message); } finally { for (const b of ['open', 'next']) $(b).disabled = false; }
 }
+// The listening picture is only used once all of it has arrived.
+nico.querySelector('.hush')?.decode().then(() => nico.classList.add('heard')).catch(() => {});
 // He shuts his mouth and cups his ear the moment you start telling him something.
 $('gossip').oninput = () => { sound?.pause(); nico.classList.add('listening'); };
 $('open').onclick = $('next').onclick = knock; $('again').onclick = () => speak(said);
