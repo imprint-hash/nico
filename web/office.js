@@ -14,15 +14,15 @@ $('try').onclick = async () => { oops(); $('try').disabled = true; try { const o
 const photos = new Map(); let studioReady;
 async function photo(p) {
   const key = p.present.title + p.name; if (photos.has(key)) return photos.get(key); const B = await import('/build.js'); await document.fonts.load('40px "Bagel Fat One"').catch(() => {});
-  const S = studioReady ??= (() => { const c = document.createElement('canvas'), x = B.studio(c); x.r.setPixelRatio(1); x.r.setSize(960, 600, false); x.cam = new B.THREE.PerspectiveCamera(24, 1.6, 0.5, 60); x.cam.position.set(0, 2.5, 7.6); x.cam.lookAt(0, 1.05, 0); return x; })();
-  const g = new B.THREE.Group(); if (p.kind === 'partner') p.present.pieces.forEach((x, i, a) => { const o = B.seat(B.assemble(x.parts), 1.05, 1.5); o.position.x = (i - (a.length - 1) / 2) * 1.15; g.add(o); }); else { const raw = new B.THREE.Group(); p.present.pieces.forEach(x => raw.add(B.assemble(x.parts))); g.add(B.seat(raw, 3, 2.2)); g.rotation.y = -0.35; }
-  S.s.add(g); S.r.render(S.s, S.cam); const u = S.r.domElement.toDataURL('image/png'); S.s.remove(g); photos.set(key, u); return u;
+  const S = studioReady ??= (() => { const c = document.createElement('canvas'), x = B.studio(c, null, true); x.r.setPixelRatio(1); x.r.setSize(720, 450, false); x.cam = new B.THREE.PerspectiveCamera(24, 1.6, 0.5, 60); x.cam.position.set(0, 2.5, 7.6); x.cam.lookAt(0, 1.05, 0); return x; })();
+  const g = new B.THREE.Group(); if (p.kind === 'partner') p.present.pieces.forEach((x, i, a) => { const o = B.seat(B.assemble(x.parts), 1.05, 1.5); o.position.x = (i - (a.length - 1) / 2) * 1.15; g.add(o); }), g.scale.setScalar(1.25); else { const raw = new B.THREE.Group(); p.present.pieces.forEach(x => raw.add(B.assemble(x.parts))); g.add(B.seat(raw, 3, 2.2)); g.rotation.y = -0.35; }
+  S.s.add(g); S.r.render(S.s, S.cam); const u = S.r.domElement.toDataURL('image/webp', 0.92); S.s.remove(g); photos.set(key, u); return u;
 }
 const names = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
 function card(key, p) {
-  const c = el('article'); c.className = 'present'; c.dataset.title = p.present.title; const img = el('img'); img.alt = p.present.title; photo(p).then(u => { img.src = u; }).catch(() => img.remove()); const why = el('ul'); p.present.why.forEach(w => why.append(el('li', w)));
+  const c = el('article'); c.className = 'present'; c.dataset.title = p.present.title; const img = el('img'), frame = el('div', 'Nico is taking its photo'); frame.className = 'photo'; img.alt = p.present.title; photo(p).then(u => { img.src = u; frame.replaceChildren(img); }).catch(e => { console.error(e); frame.remove(); }); const why = el('ul'); p.present.why.forEach(w => why.append(el('li', w)));
   const row = el('div'), yes = el('button', 'Yes, deliver it'), no = el('button', 'Try again'); row.className = 'row'; no.className = 'quiet'; const act = what => async () => { yes.disabled = no.disabled = true; oops(); try { await get(`/api/offices/${key}/${what}`, { name: p.name }); } catch (e) { $('status').textContent = e.message; } show(); }; yes.onclick = act('approve'); no.onclick = act('again'); row.append(yes); if (p.tries < 2) row.append(no);
-  c.append(el('h2', `For ${p.name}: ${p.present.title}`), img, el('p', p.kind === 'partner' ? 'Because they' : 'Because people said'), why, row); return c;
+  c.append(el('h2', p.present.title.includes(p.name) ? p.present.title : `For ${p.name}: ${p.present.title}`), frame, el('p', p.kind === 'partner' ? 'Because they' : 'Because people said'), why, row); return c;
 }
 let timer;
 async function show() {

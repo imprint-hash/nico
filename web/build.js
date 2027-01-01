@@ -29,9 +29,9 @@ export function assemble(parts) { const g = new THREE.Group(); for (const p of p
 export function seat(g, w, h) { // fit inside w by h, standing on the floor, in the middle
   const b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), k = Math.min(w / (s.x || 1), h / (s.y || 1)); const o = new THREE.Group(); g.position.sub(new THREE.Vector3(c.x, b.min.y, c.z)); o.add(g); o.scale.setScalar(k); return o;
 }
-export function studio(canvas, bg) {
+export function studio(canvas, bg, small = false) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: !bg }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   const s = new THREE.Scene(); if (bg) s.background = new THREE.Color(bg); s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.03).texture; s.environmentIntensity = 0.55;
-  const key = new THREE.DirectionalLight('#fff0dc', 2.6); key.position.set(-3, 6, 5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); key.shadow.radius = 8; key.shadow.normalBias = 0.02; s.add(key); const back = new THREE.DirectionalLight('#ffb59a', 1.6); back.position.set(4, 3, -4); s.add(back);
+  const key = new THREE.DirectionalLight('#fff0dc', 2.6); key.position.set(-3, 6, 5); key.castShadow = true; key.shadow.mapSize.set(small ? 512 : 2048, small ? 512 : 2048); Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); key.shadow.radius = 8; key.shadow.normalBias = 0.02; s.add(key); const back = new THREE.DirectionalLight('#ffb59a', 1.6); back.position.set(4, 3, -4); s.add(back);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.32 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor); return { r, s };
 }
