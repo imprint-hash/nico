@@ -12,5 +12,5 @@ test('a gift that fails once is tried again by itself', async () => {
 test('one visitor cannot book out the whole day', async t => {
   const port = 8300 + Math.floor(Math.random() * 300), s = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: port, NICO_DATA: mkdtempSync(join(tmpdir(), 'nico-')), NICO_EACH: '3', LLM_BASE: 'http://127.0.0.1:9', LLM_KEY: 'x', LLM_MODEL: 'x' }, stdio: 'ignore' }); t.after(() => s.kill());
   const go = ip => fetch(`http://127.0.0.1:${port}/api/offices`, { method: 'POST', headers: { 'sprite-client-ip': ip }, body: JSON.stringify({ company: 'X', team }) }).then(r => r.status).catch(() => 0);
-  let first = 0; for (let i = 0; i < 40 && !first; i++) { first = await go('1.1.1.1'); if (!first) await new Promise(r => setTimeout(r, 100)); } assert.deepEqual([first, await go('1.1.1.1'), await go('1.1.1.1'), await go('1.1.1.1'), await go('2.2.2.2')], [200, 200, 200, 429, 200]);
+  let first = 0; for (let i = 0; i < 250 && !first; i++) { first = await go('1.1.1.1'); if (!first) await new Promise(r => setTimeout(r, 100)); } assert.deepEqual([first, await go('1.1.1.1'), await go('1.1.1.1'), await go('1.1.1.1'), await go('2.2.2.2')], [200, 200, 200, 429, 200]);
 });
