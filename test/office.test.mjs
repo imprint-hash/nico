@@ -37,3 +37,8 @@ test('a bribe is refused, reported and never used', async () => { const o = make
 test('in the morning he says who is quiet, and after a day uses what he has', async () => { const o = make([{ name: 'Cafe', did: ['a b'] }]); assert.deepEqual((await morning(o, nico)).made, []); const l = await morning(o, nico, Date.now() + 25 * 3_600_000); assert.deepEqual(l.made, ['Cafe']); assert.equal(l.quiet.length, 4); assert.deepEqual(l.waiting, ['Cafe']); });
 test('the pretend office starts on Tolu and needs one more person to talk', async () => { const o = pretendOffice(), t = o.people[2]; assert.equal(ready(o, t), false); assert.equal((await knock(o, o.people[0], nico)).about, 'Tolu'); });
 test('the workshop throws away shapes that make no sense', () => { const [a, ...r] = tidy([{ shape: 'box', size: [99, 'x', -4], at: [0, 1, 0], color: 'url(x)' }, { shape: 'script' }, null, { shape: 'rope', path: [] }]); assert.equal(r.length, 0); assert.deepEqual(a.size, [3, 0.4, 0.02]); assert.equal(a.color, '#d9412f'); });
+import { settle, bounds } from '../lib/workshop.mjs';
+test('nothing floats: loose shapes fall until they land, joined shapes stay', () => {
+  const s = (at, size = [1, 1, 1]) => ({ shape: 'box', size, at, turn: [0, 0, 0] }), [[base, stuck], [loose], [side]] = settle([[s([0, 0.5, 0]), s([0, 1.4, 0])], [s([0, 5, 0])], [s([3, 4, 0])]]);
+  assert.equal(stuck.at[1], 1.4); assert.ok(Math.abs(bounds(loose)[1][0] - 1.88) < 0.01); assert.ok(Math.abs(bounds(side)[1][0]) < 0.01); assert.equal(base.at[1], 0.5);
+});

@@ -37,7 +37,7 @@ function page(req, res, path) {
   res.writeHead(m ? 206 : 200, { ...h, 'content-length': b.length }); res.end(req.method === 'HEAD' ? undefined : b); return true;
 }
 const routes = [
-  ['GET', /^\/api\/health$/, async () => ({ ok: true, connectors: (await connectors()).map(c => c.provider === 'custom_api' ? c.display_name : c.provider) })],
+  ['GET', /^\/api\/health$/, async (_, __, req) => ({ ok: true, from: Object.keys(req.headers).filter(h => /ip|forward|client/i.test(h)), connectors: (await connectors()).map(c => c.provider === 'custom_api' ? c.display_name : c.provider) })],
   ['POST', /^\/api\/offices$/, async (_, b) => { if (store.today() >= DAILY) throw no(429, 'Nico is fully booked today'); let o; try { o = openOffice(b); } catch (e) { throw no(400, e.message); } store.save(o); return { key: o.key, ...report(o) }; }],
   ['POST', /^\/api\/try$/, async () => { if (store.today() >= DAILY) throw no(429, 'Nico is fully booked today'); const o = pretendOffice(); store.save(o); behind(remember(o.id, o.clues)); return { key: o.key }; }],
   ['GET', /^\/api\/offices\/(\w{32})$/, async ([k]) => report(boss(k))],
@@ -58,7 +58,7 @@ http.createServer(async (req, res) => {
     const path = new URL(req.url, 'http://x').pathname; if (page(req, res, path)) return;
     const ip = req.headers['sprite-client-ip'] ?? req.socket.remoteAddress;
     if (slow(ip, 40)) throw no(429, 'Slow down, Nico is running out of moustaches');
-    for (const [m, re, fn] of routes) { const x = path.match(re); if (x && m === req.method) { const d = await fn(x.slice(1), m === 'POST' ? await body(req) : null); if (Buffer.isBuffer(d)) { res.writeHead(200, { ...SAFE, 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=3600' }); return res.end(d); } return out(200, d); } }
+    for (const [m, re, fn] of routes) { const x = path.match(re); if (x && m === req.method) { const d = await fn(x.slice(1), m === 'POST' ? await body(req) : null, req); if (Buffer.isBuffer(d)) { res.writeHead(200, { ...SAFE, 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=3600' }); return res.end(d); } return out(200, d); } }
     throw no(404, 'Nothing here');
   } catch (e) { if (!e.code || typeof e.code !== 'number') console.error(e.message); out(typeof e.code === 'number' ? e.code : 503, { error: typeof e.code === 'number' ? e.message : 'Nico tripped over his costume. Please try again.' }); }
 }).listen(Number(process.env.PORT ?? 8080), '0.0.0.0', () => console.log('Nico is in the building'));
