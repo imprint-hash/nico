@@ -1,8 +1,8 @@
 #!/bin/sh
-# Test, copy to the Sprite, restart.
+# Test, pack, copy to the Sprite, restart.
 set -e
-cd "$(dirname "$0")"; node --test >/dev/null
+cd "$(dirname "$0")"; node --test >/dev/null; ./build.sh
 S="$HOME/.local/bin/sprite -o imprint-183"
-T=$(mktemp); tar --exclude=.git --exclude=node_modules --exclude=data --exclude=art --exclude=voices -czf "$T" .
-$S file push -s nico "$T" /home/sprite/nico.tgz </dev/null; rm "$T"
-$S exec -s nico --no-stdin -- sh -c 'mkdir -p ~/nico && tar -xzf ~/nico.tgz -C ~/nico && (sprite-env services restart nico || sprite-env services create nico --cmd "$(command -v node)" --args server.mjs --dir "$HOME/nico" --http-port 8080) >/tmp/nico-deploy.log 2>&1; tail -2 /tmp/nico-deploy.log'
+T=$(mktemp); tar -czf "$T" server.mjs package.json lib shared web
+$S file push -s nico "$T" /home/sprite/nico-home.tgz </dev/null; rm "$T"
+$S exec -s nico --no-stdin -- sh -c 'mkdir -p ~/nico-home && tar -xzf ~/nico-home.tgz -C ~/nico-home && (sprite-env services list | grep -q "/home/sprite/nico-home" && sprite-env services restart nico || { sprite-env services delete nico; sprite-env services create nico --cmd "$(command -v node)" --args server.mjs --dir "$HOME/nico-home" --http-port 8080; }) >/tmp/nico-deploy.log 2>&1; tail -2 /tmp/nico-deploy.log'

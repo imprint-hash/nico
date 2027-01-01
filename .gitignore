@@ -1,5 +1,8 @@
+chk/
+preview/
+blender/*.blend*
+blender/*.png
+blender/fly/
+blender/*.log
+blender/bake*
 node_modules/
-.env
-*.key
-data/
-voices/

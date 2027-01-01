@@ -1,9 +1,1 @@
-{
-  "name": "nico",
-  "version": "0.1.0",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "test": "node --test"
-  }
-}
+{"name":"nico","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node --test","start":"node server.mjs"}}

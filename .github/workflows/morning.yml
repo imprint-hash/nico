@@ -1,14 +1,14 @@
-# Nico's alarm clock. The Sprite sleeps for free; this rings once every morning and Nico does his round.
-name: Good morning, Nico
+# Nico's clock. The Sprite sleeps for free; this rings at breakfast, when he picks the one thing worth going over, and in the evening, when he writes to the family.
+name: Nico's clock
 on:
-  schedule: [{ cron: '0 7 * * *' }]
-  workflow_dispatch:
+  schedule: [{ cron: '0 7 * * *' }, { cron: '0 19 * * *' }]
+  workflow_dispatch: { inputs: { round: { type: choice, options: [morning, evening], default: morning } } }
 permissions: {}
 jobs:
-  wake:
+  ring:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - env: { URL: https://nico-b64rt.sprites.app, KEY: '${{ secrets.NICO_MORNING_KEY }}' }
+      - env: { URL: https://nico-b64rt.sprites.app, KEY: '${{ secrets.NICO_MORNING_KEY }}', ROUND: "${{ inputs.round || (github.event.schedule == '0 19 * * *' && 'evening') || 'morning' }}" }
         run: |
-          curl -fsS --retry 3 --retry-all-errors --max-time 240 -H 'content-type: application/json' -d "{\"key\":\"$KEY\"}" "$URL/api/morning"
+          curl -fsS --retry 3 --retry-all-errors --max-time 240 -H 'content-type: application/json' -d "{\"key\":\"$KEY\"}" "$URL/api/$ROUND"
