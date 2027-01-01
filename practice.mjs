@@ -13,6 +13,11 @@ for (let i = 0; i < 3; i++) for (const p of o.people.filter(p => p.door)) {
   const words = LINES[ask.about][p.name]; const a = await go('POST', `/api/door/${p.door}/tell`, { words });
   console.log(`\n[${ask.costume}] to ${p.name}: ${ask.message}\n  ${p.name}: ${words}\n  Nico: ${a.answer} (${a.kept} kept)`);
 }
-const r = await go('POST', `/api/offices/${o.key}/last-call`);
-for (const p of r.people) { console.log(`\n=== ${p.name}: ${p.clues} clues, ${p.gift ? 'wrapped' : 'NOTHING'}`); if (p.gift) { const g = await go('GET', `/api/gift/${p.gift}`); console.log(g.title); g.pieces.forEach(x => console.log(` - ${x.thing} :: ${x.line}`)); console.log(' "' + g.note + '"'); } }
+await go('POST', `/api/offices/${o.key}/last-call`);
+let r; for (let i = 0; i < 40; i++) { r = await go('GET', `/api/offices/${o.key}`); if (r.people.every(p => p.present) || i > 5 && !r.people.some(p => p.making)) break; await new Promise(d => setTimeout(d, 2000)); }
+for (const p of r.people) {
+  console.log(`\n=== ${p.name}: ${p.clues} clues, ${p.present ? 'made' : 'NOTHING'}`); if (!p.present) continue; if (p.gift) throw new Error('a gift went out without a yes');
+  const yes = await go('POST', `/api/offices/${o.key}/approve`, { name: p.name }), g = await go('GET', `/api/gift/${yes.people.find(x => x.name === p.name).gift}`);
+  console.log(g.title); g.pieces.forEach(x => console.log(` - ${x.thing} :: ${x.line} (${x.parts.length} shapes)`)); console.log(' "' + g.note + '"\n because: ' + p.present.why.join(' | '));
+}
 console.log(`\n${Math.round((Date.now() - t) / 1000)}s`);
