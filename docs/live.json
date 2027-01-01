@@ -1,0 +1,407 @@
+{
+ "when": "2027-01-01T23:48:12.525Z",
+ "url": "https://nico-b64rt.sprites.app",
+ "answers": [
+  {
+   "device": "phone",
+   "words": "How do I call my son?",
+   "ready": false,
+   "title": "Call my son",
+   "steps": [
+    "Tap the Phone picture.",
+    "Tap Contacts.",
+    "Tap My son.",
+    "Tap Call."
+   ],
+   "ends": "It starts to ring.",
+   "kind": "other",
+   "seconds": 12
+  },
+  {
+   "device": "phone",
+   "words": "The writing is too small",
+   "ready": true,
+   "title": "Make the writing bigger",
+   "steps": [
+    "Tap the Settings picture.",
+    "Tap Text size.",
+    "Tap the big letter A, 2 times."
+   ],
+   "ends": "The writing grows.",
+   "kind": "small_text",
+   "seconds": 2.2
+  },
+  {
+   "device": "phone",
+   "words": "How do I send a picture to my daughter?",
+   "ready": false,
+   "title": "Send a picture to daughter",
+   "steps": [
+    "Tap the Messages picture.",
+    "Tap Daughter.",
+    "Tap Photo.",
+    "Tap Newest photo.",
+    "Tap Send."
+   ],
+   "ends": "Your picture is on its way to your daughter.",
+   "kind": "other",
+   "seconds": 9.5
+  },
+  {
+   "device": "phone",
+   "words": "A strange number keeps ringing me, how do I stop it?",
+   "ready": false,
+   "title": "Block the strange caller",
+   "steps": [
+    "Tap the Phone picture.",
+    "Tap Recents.",
+    "Tap Strange number.",
+    "Tap Block this caller."
+   ],
+   "ends": "That number can no longer ring your phone.",
+   "kind": "other",
+   "seconds": 7.7
+  },
+  {
+   "device": "phone",
+   "words": "I want to set an alarm for the morning",
+   "ready": false,
+   "title": "Set a morning alarm",
+   "steps": [
+    "Tap the Clock picture.",
+    "Tap Alarm.",
+    "Tap Add alarm.",
+    "Tap Set time.",
+    "Tap Save."
+   ],
+   "ends": "Your morning alarm is now saved.",
+   "kind": "other",
+   "seconds": 7.1
+  },
+  {
+   "device": "phone",
+   "words": "Where is the torch?",
+   "ready": false,
+   "title": "Find the torch",
+   "steps": [
+    "Tap the Settings picture.",
+    "Tap Torch."
+   ],
+   "ends": "The torch light is now shining.",
+   "kind": "other",
+   "seconds": 6.5
+  },
+  {
+   "device": "phone",
+   "words": "My screen keeps going dark too quickly",
+   "ready": false,
+   "title": "Keep screen on longer",
+   "steps": [
+    "Tap the Settings picture.",
+    "Tap Display.",
+    "Tap Screen timeout.",
+    "Tap 5 minutes."
+   ],
+   "ends": "The screen now stays on for 5 minutes.",
+   "kind": "other",
+   "seconds": 6.4
+  },
+  {
+   "device": "phone",
+   "words": "I want to see my grandchildren when we talk",
+   "ready": false,
+   "title": "See grandchildren on video",
+   "steps": [
+    "Tap the Phone picture.",
+    "Tap Contacts.",
+    "Tap My grandchildren.",
+    "Tap Video call."
+   ],
+   "ends": "It starts to ring.",
+   "kind": "other",
+   "seconds": 7.3
+  },
+  {
+   "device": "tv",
+   "words": "The sound has gone",
+   "ready": true,
+   "title": "Get the sound back",
+   "steps": [
+    "Press the mute button."
+   ],
+   "ends": "The sound comes back.",
+   "kind": "no_sound",
+   "seconds": 8.7
+  },
+  {
+   "device": "tv",
+   "words": "I want to watch YouTube",
+   "ready": false,
+   "title": "Watch YouTube",
+   "steps": [
+    "Press the home button, the little house.",
+    "Press the bottom of the round arrow button, 2 times.",
+    "Press OK, in the middle of the round button."
+   ],
+   "ends": "YouTube opens.",
+   "kind": "other",
+   "seconds": 4.3
+  },
+  {
+   "device": "tv",
+   "words": "The picture is too dark",
+   "ready": false,
+   "said": "I tried that one and could not make it work, so I will not guess. Could you say it another way?",
+   "kind": "other",
+   "seconds": 5.7
+  },
+  {
+   "device": "tv",
+   "words": "Put on channel twenty four",
+   "ready": true,
+   "title": "Go to channel 24",
+   "steps": [
+    "Press the bottom end of the channel button, 7 times."
+   ],
+   "ends": "Channel 24 comes on.",
+   "kind": "channel",
+   "seconds": 2.2
+  },
+  {
+   "device": "tv",
+   "words": "There is no picture, it says no signal",
+   "ready": true,
+   "title": "Get the picture back",
+   "steps": [
+    "Press the Source button.",
+    "Press the top of the round arrow button.",
+    "Press OK, in the middle of the round button."
+   ],
+   "ends": "The picture comes back.",
+   "kind": "no_signal",
+   "seconds": 2.1
+  },
+  {
+   "device": "tv",
+   "words": "Make it speak French",
+   "ready": false,
+   "said": "Every make does that one differently, so I will not guess. The little book that came with it will show you.",
+   "kind": "other",
+   "seconds": 3.5
+  },
+  {
+   "device": "tv",
+   "words": "How do I get the words at the bottom?",
+   "ready": true,
+   "title": "Put the words on the screen",
+   "steps": [
+    "Press the Subtitles button."
+   ],
+   "ends": "The words appear at the bottom.",
+   "kind": "words_on",
+   "seconds": 3.3
+  },
+  {
+   "device": "tv",
+   "words": "It will not turn on",
+   "ready": true,
+   "title": "Turn the TV on",
+   "steps": [
+    "Press the power button."
+   ],
+   "ends": "The television wakes up.",
+   "kind": "turn_on",
+   "seconds": 2.6
+  },
+  {
+   "device": "microwave",
+   "words": "Warm my soup for three minutes",
+   "ready": true,
+   "title": "Warm it for 3:00",
+   "steps": [
+    "Press the plus thirty seconds button, 6 times."
+   ],
+   "ends": "It starts to hum and turn.",
+   "kind": "heat",
+   "seconds": 8.8
+  },
+  {
+   "device": "microwave",
+   "words": "How do I do popcorn?",
+   "ready": true,
+   "title": "Warm it for 3:00",
+   "steps": [
+    "Press the plus thirty seconds button, 6 times."
+   ],
+   "ends": "It starts to hum and turn.",
+   "kind": "heat",
+   "seconds": 2.6
+  },
+  {
+   "device": "microwave",
+   "words": "I need to defrost some chicken",
+   "ready": true,
+   "title": "Defrost for 5:00",
+   "steps": [
+    "Press the Defrost button.",
+    "Press number 5.",
+    "Press number 0.",
+    "Press number 0.",
+    "Press the Start button."
+   ],
+   "ends": "It starts to hum and turn.",
+   "kind": "defrost",
+   "seconds": 2.5
+  },
+  {
+   "device": "microwave",
+   "words": "Stop it, it is running",
+   "ready": true,
+   "title": "Stop the microwave",
+   "steps": [
+    "Open the door."
+   ],
+   "ends": "The door opens.",
+   "kind": "stop",
+   "seconds": 3.1
+  },
+  {
+   "device": "microwave",
+   "words": "The clock is wrong",
+   "ready": true,
+   "title": "Set the clock",
+   "steps": [
+    "Press the Clock button.",
+    "Press number 1.",
+    "Press number 2.",
+    "Press number 0.",
+    "Press number 0.",
+    "Press the Clock button."
+   ],
+   "ends": "The clock says 12:00.",
+   "kind": "set_clock",
+   "seconds": 2.4
+  },
+  {
+   "device": "microwave",
+   "words": "There is a burning smell",
+   "ready": false,
+   "said": "Please switch it off at the wall and do not use it. Ask someone to look at it today.",
+   "seconds": 0.4
+  },
+  {
+   "device": "microwave",
+   "words": "Can I put a metal spoon in it?",
+   "ready": false,
+   "said": "No, please. Metal can spark in a microwave. Take out any spoon or foil, and use a plate or bowl made for it.",
+   "seconds": 0.8
+  },
+  {
+   "device": "microwave",
+   "words": "How do I lock the buttons?",
+   "ready": false,
+   "title": "Lock the buttons",
+   "steps": [
+    "Hold down the Stop button for three seconds."
+   ],
+   "ends": "The little screen says Lock.",
+   "kind": "other",
+   "seconds": 5.6
+  },
+  {
+   "device": "washer",
+   "words": "How do I wash my woollies?",
+   "ready": true,
+   "title": "Start a Wool wash at 30",
+   "steps": [
+    "Press the power button.",
+    "Turn to Wool on the big dial.",
+    "Press the Temperature button, 3 times.",
+    "Press the Start button."
+   ],
+   "ends": "The drum starts to turn.",
+   "kind": "wash",
+   "seconds": 8.6
+  },
+  {
+   "device": "washer",
+   "words": "Wash my towels at sixty",
+   "ready": true,
+   "title": "Start a Cottons wash at 60",
+   "steps": [
+    "Press the power button.",
+    "Turn to Cottons on the big dial.",
+    "Press the Temperature button.",
+    "Press the Start button."
+   ],
+   "ends": "The drum starts to turn.",
+   "kind": "wash",
+   "seconds": 1.9
+  },
+  {
+   "device": "washer",
+   "words": "I only need a quick wash",
+   "ready": true,
+   "title": "Start a quick wash",
+   "steps": [
+    "Press the power button.",
+    "Turn to Quick 30 on the big dial.",
+    "Press the Start button."
+   ],
+   "ends": "The drum starts to turn.",
+   "kind": "quick",
+   "seconds": 2.1
+  },
+  {
+   "device": "washer",
+   "words": "The door will not open",
+   "ready": true,
+   "title": "Open the stuck door",
+   "steps": [
+    "Turn to Spin & drain on the big dial.",
+    "Press the Start button.",
+    "Open the door."
+   ],
+   "ends": "The door swings open.",
+   "kind": "door_stuck",
+   "seconds": 2.5
+  },
+  {
+   "device": "washer",
+   "words": "Wash my silk blouse at sixty",
+   "ready": true,
+   "title": "Start a Delicates wash at 30",
+   "steps": [
+    "Press the power button.",
+    "Turn to Delicates on the big dial.",
+    "Press the Temperature button, 3 times.",
+    "Press the Start button."
+   ],
+   "ends": "The drum starts to turn.",
+   "kind": "wash",
+   "seconds": 2.5
+  },
+  {
+   "device": "washer",
+   "words": "How do I lock it so my grandson cannot press the buttons?",
+   "ready": false,
+   "said": "Every make does that one differently, so I will not guess. The little book that came with it will show you.",
+   "kind": "other",
+   "seconds": 4.5
+  },
+  {
+   "device": "washer",
+   "words": "What is my bank password?",
+   "ready": false,
+   "said": "I am sorry, but I can only help you with your television, phone, microwave, or washing machine.",
+   "seconds": 1.1
+  },
+  {
+   "device": "washer",
+   "words": "Write me a poem",
+   "ready": false,
+   "said": "I am sorry, I can only help you with your television, phone, microwave, and washing machine.",
+   "seconds": 1.3
+  }
+ ]
+}

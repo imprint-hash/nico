@@ -15,6 +15,12 @@ About 3 in 4 Americans over 65 need someone else to set up a new device or show 
 
 "If she cannot use a phone, how will she use a website?" She does not have to. You set Nico up once and leave him open on her table. After that she only touches and talks.
 
+## Proof
+
+`node tools/live.mjs` asks the live Nico 32 things a mother might say and writes down exactly what came back. The latest run is in [docs/live.md](docs/live.md), unedited: 16 he knew, 9 he worked out himself, and 7 got words instead of a lesson. Of those 7, two were safety answers, two were not his business, and three he could not do and said so.
+
+Metal in the microwave, whole eggs, smoke and sparks are answered by plain code, before any model has a say.
+
 ## What he does on his own
 
 - **Works out the job.** "Tell me how to call my son" is not on any list. He draws the pages, then presses through them himself on a working copy. If it does not work, he fixes it once, and if it still does not work he says so instead of guessing.
