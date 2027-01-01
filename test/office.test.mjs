@@ -42,3 +42,11 @@ test('nothing floats: loose shapes fall until they land, joined shapes stay', ()
   const s = (at, size = [1, 1, 1]) => ({ shape: 'box', size, at, turn: [0, 0, 0] }), [[base, stuck], [loose], [side]] = settle([[s([0, 0.5, 0]), s([0, 1.4, 0])], [s([0, 5, 0])], [s([3, 4, 0])]]);
   assert.equal(stuck.at[1], 1.4); assert.ok(Math.abs(bounds(loose)[1][0] - 1.88) < 0.01); assert.ok(Math.abs(bounds(side)[1][0]) < 0.01); assert.equal(base.at[1], 0.5);
 });
+import { googly } from '../lib/workshop.mjs';
+test('googly eyes land on the biggest front, once, and a dome is never a tower', () => {
+  const g = googly([[{ shape: 'box', size: [1, 1.2, 0.8], at: [0, 0.6, 0], turn: [0, 0, 0], color: '#8b5be8', look: 'wool' }], []]); assert.equal(g[0].length, 5); assert.ok(g[0][1].at[2] > 0.4); assert.equal(googly(g)[0].length, 5); assert.deepEqual(googly([[]]), [[]]);
+  assert.ok(tidy([{ shape: 'dome', size: [0.7, 2, 0.5] }])[0].size[1] < 0.4);
+});
+test('a label slides down when it would cover the eyes', () => {
+  const [[, sign]] = googly([[{ shape: 'box', size: [1, 1.4, 0.8], at: [0, 0.7, 0], turn: [0, 0, 0], color: '#8b5be8', look: 'wool' }, { shape: 'sign', size: [0.6, 0.3, 0.05], at: [0, 1, 0.42], turn: [0, 0, 0], color: '#ffe04a', look: 'matte', text: 'WARM' }]]); assert.ok(sign.at[1] < 0.72);
+});
