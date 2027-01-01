@@ -17,7 +17,7 @@ About 3 in 4 Americans over 65 need someone else to set up a new device or show 
 
 ## Proof
 
-`node tools/live.mjs` asks the live Nico 32 things a mother might say and writes down exactly what came back. The latest run is in [docs/live.md](docs/live.md), unedited: 16 he knew, 9 he worked out himself, and 7 got words instead of a lesson. Of those 7, two were safety answers, two were not his business, and three he could not do and said so.
+`node tools/live.mjs` asks the live Nico 32 things a mother might say and writes down exactly what came back. The latest run is in [docs/live.md](docs/live.md), unedited. Of the 32, he gave 25 lessons: 16 he knew and 9 he worked out himself. Four more were not jobs to teach, and he answered them as he should: metal in the microwave, a burning smell, a bank password, a poem. The last three (a darker TV picture, French, a child lock) he could not be sure of, so he said so instead of guessing.
 
 Metal in the microwave, whole eggs, smoke and sparks are answered by plain code, before any model has a say.
 
