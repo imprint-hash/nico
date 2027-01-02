@@ -11,6 +11,8 @@ addEventListener('pointerdown', () => { ctx ??= new AudioContext(); ctx.resume()
 function hush() { audio?.pause(); audio = null; B.classList.remove('talking'); }
 // Settles when he has finished talking, so the microphone never hears him.
 function speak(id) { hush(); if (!id || quiet || !key) return Promise.resolve(); const a = audio = new Audio(`/api/home/${key}/voice/${id}`); return new Promise(ok => { const end = () => { if (audio === a) B.classList.remove('talking'); ok(); }; a.onplaying = () => audio === a && B.classList.add('talking'); a.onended = a.onerror = a.onpause = end; a.play().catch(end); setTimeout(end, 15000); }); }
+const space = () => { if (innerWidth > 860 || innerWidth > innerHeight) return S.free(0, 0); const q = e => { const r = $(e).getBoundingClientRect(); return r.height ? r : null; }; S.free((q('#words') ?? q('header')).bottom + 8, (q('#card') ?? q('#ask')).top - 8); };
+{ const o = new ResizeObserver(space); ['#words', '#card', '#ask', 'header', '#stage'].forEach(e => o.observe($(e))); }
 function tell(text, voice, bad = false) { const w = $('#words'); w.hidden = !text; w.textContent = text ?? ''; w.classList.toggle('oops', bad); return voice !== undefined ? speak(voice) : Promise.resolve(); }
 $('#quiet').onclick = () => { quiet = !quiet; store.set('nico-quiet', quiet ? '1' : '0'); loud(); if (quiet) hush(); }; const loud = () => { $('#quiet').textContent = quiet ? 'Sound off' : 'Sound on'; $('#quiet').setAttribute('aria-pressed', String(quiet)); }; loud();
 // --- getting into the house
